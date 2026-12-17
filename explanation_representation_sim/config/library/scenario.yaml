@@ -1,0 +1,19 @@
+# The library scenario of the pilot study. Positions are in the coordinates of the world.
+world: library
+task: fetching a book from the bookshelf
+# the robot is spawned here, which is the origin of the map
+start: {x: -9.0, y: 9.0, yaw: 0.0}
+# in front of the bookshelf with the book
+goal: {x: -7.65, y: 2.5, yaw: -1.57}
+# a chair moves when the robot comes nearer than "radius" to the trigger point
+moves:
+  - object: chair_8
+    to: {x: -7.93, y: 5.64, yaw: 3.14159}
+    # 0.5 m in the ROS 1 experiments. Nav2 passes this point at about 0.7 m.
+    trigger: {x: -7.73, y: 7.44, radius: 0.85}
+  - object: chair_9
+    to: {x: -6.36, y: 3.56, yaw: 3.14159}
+    trigger: {x: -6.16, y: 5.56, radius: 0.5}
+# a person who walks from one point to the other and back in "period" seconds
+walks:
+  - {object: human_5, from: {x: -6.5, y: 7.5}, to: {x: -6.5, y: 9.5}, period: 8.0}

@@ -1,0 +1,19 @@
+# The office scenario of the main study. Positions are in the coordinates of the world.
+world: office
+task: fetching coffee from the coffee machine
+# the robot is spawned here, which is the origin of the map
+start: {x: -9.0, y: 9.0, yaw: 0.0}
+# in front of the coffee machine
+goal: {x: -8.397, y: 2.368, yaw: -1.585}
+# an object or person moves when the robot comes nearer than "radius" to the trigger point
+moves:
+  - object: chair_2
+    to: {x: -8.5, y: 7.2, yaw: -1.559}
+    trigger: {x: -8.5, y: 7.2, radius: 1.5}
+  # The robot stops here, as in the ROS 1 experiments: the goal is cancelled, since Nav2 would
+  # find a way around a single person. The person leaves after "stays" seconds.
+  - object: human_4
+    to: {x: -6.22, y: 4.16, yaw: -2.4}
+    trigger: {x: -6.22, y: 4.16, radius: 1.5}
+    stays: 8.0
+    leaves_to: {x: -5.7, y: 3.53, yaw: -2.4}
